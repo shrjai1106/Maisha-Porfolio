@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorldTapestry — Exploring Cultures, Traditions & Landmarks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #f7f3eb;
+      --surface: #ffffff;
+      --ink: #1b2420;
+      --muted: #526059;
+      --forest: #1f5c4d;
+      --forest-dark: #154237;
+      --terracotta: #c8643c;
+      --ochre: #d99b26;
+      --border: #e3dcd0;
+      --shadow: 0 12px 32px rgba(27, 36, 32, 0.07);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--sand);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 243, 235, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracotta), var(--ochre));
+      display: inline-block;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      position: relative;
+      padding: 0.25rem 0;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--forest);
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--terracotta);
+      transition: width 0.2s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      background: rgba(200, 100, 60, 0.12);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      margin-bottom: 1.1rem;
+      color: var(--ink);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--forest);
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, var(--forest) 0%, #2a7865 65%, var(--terracotta) 140%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card .tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 1.1rem;
+      text-align: center;
+    }
+
+    .mini-stats strong {
+      display: block;
+      font-size: 1.25rem;
+      font-family: 'Fraunces', serif;
+    }
+
+    .mini-stats span {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-visual {
+      height: 155px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: flex-end;
+      color: #fff;
+      position: relative;
+    }
+
+    .card-visual span {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .vis-jp { background: linear-gradient(135deg, #9e2a2b, #e09f3e); }
+    .vis-pe { background: linear-gradient(135deg, #1f5c4d, #d99b26); }
+    .vis-ma { background: linear-gradient(135deg, #2b4c7e, #c8643c); }
+    .vis-it { background: linear-gradient(135deg, #3a6b4c, #8c583a); }
+    .vis-gh { background: linear-gradient(135deg, #b84a27, #e5b24c); }
+    .vis-is { background: linear-gradient(135deg, #264653, #4a7c59); }
+
+    .card-body {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    .card-body h3 {
+      font-size: 1.3rem;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    /* Traditions & Festivals */
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--sand);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-tile {
+      background: var(--sand);
+      border-radius: 14px;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+    }
+    .info-tile h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--forest); }
+    .info-tile p { color: var(--muted); font-size: 0.93rem; }
+    section, .hero { scroll-margin-top: 80px; }
+    .card[hidden] { display: none; }
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .nav-wrap { flex-direction: column; justify-content: center; gap: 0.4rem; padding: 0.7rem 0; }
+      nav ul { justify-content: center; gap: 1.1rem; }
+      .feature-box { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav-wrap">
+    <a class="brand" href="#top"><span class="brand-dot"></span>WorldTapestry</a>
+    <nav><ul>
+      <li><a href="#destinations">Landmarks</a></li>
+      <li><a href="#traditions">Traditions</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero"><div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Culture &amp; heritage</span>
+      <h1>Every place has a story woven into it</h1>
+      <p>Explore landmarks, festivals, food and crafts from six countries, and discover what makes each one distinct.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#destinations">Explore landmarks</a>
+        <a class="btn btn-secondary" href="#traditions">See traditions</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <p class="tag">Featured story</p>
+      <h2>Kente, Ghana</h2>
+      <p>Woven in narrow strips that are sewn together, Kente cloth uses colours and patterns that carry meaning.</p>
+      <div class="mini-stats">
+        <div><strong>6</strong><span>Countries</span></div>
+        <div><strong>4</strong><span>Continents</span></div>
+        <div><strong>3</strong><span>Themes</span></div>
+      </div>
+    </aside>
+  </div></div>
+  <section id="destinations"><div class="container">
+    <div class="section-header"><h2>Landmarks</h2><p>Filter by region to plan your next virtual journey.</p></div>
+    <div class="filters">
+      <button class="filter-btn active" data-f="all">All</button>
+      <button class="filter-btn" data-f="asia">Asia</button>
+      <button class="filter-btn" data-f="europe">Europe</button>
+      <button class="filter-btn" data-f="africa">Africa</button>
+      <button class="filter-btn" data-f="americas">Americas</button>
+    </div>
+    <div class="grid-3">
+      <article class="card" data-r="asia"><div class="card-visual vis-jp"><span>Japan</span></div>
+        <div class="card-body"><p class="card-meta">Kyoto</p><h3>Fushimi Inari Taisha</h3><p>Thousands of vermilion torii gates line the paths up Mount Inari.</p><div class="card-footer">Shinto shrine</div></div></article>
+      <article class="card" data-r="americas"><div class="card-visual vis-pe"><span>Peru</span></div>
+        <div class="card-body"><p class="card-meta">Cusco Region</p><h3>Machu Picchu</h3><p>A 15th-century Inca citadel set high in the Andes.</p><div class="card-footer">Inca heritage</div></div></article>
+      <article class="card" data-r="africa"><div class="card-visual vis-ma"><span>Morocco</span></div>
+        <div class="card-body"><p class="card-meta">Fez</p><h3>Fes el-Bali</h3><p>A walled medina of narrow lanes, workshops and historic tanneries.</p><div class="card-footer">Living old city</div></div></article>
+      <article class="card" data-r="europe"><div class="card-visual vis-it"><span>Italy</span></div>
+        <div class="card-body"><p class="card-meta">Rome</p><h3>Colosseum</h3><p>An amphitheatre completed in AD 80 that once held huge crowds.</p><div class="card-footer">Ancient Rome</div></div></article>
+      <article class="card" data-r="africa"><div class="card-visual vis-gh"><span>Ghana</span></div>
+        <div class="card-body"><p class="card-meta">Central Region</p><h3>Cape Coast Castle</h3><p>A coastal fort that remembers the victims of the Atlantic slave trade.</p><div class="card-footer">Place of remembrance</div></div></article>
+      <article class="card" data-r="europe"><div class="card-visual vis-is"><span>Iceland</span></div>
+        <div class="card-body"><p class="card-meta">Southwest</p><h3>Þingvellir</h3><p>Meeting place of the Althing, a parliament founded around AD 930.</p><div class="card-footer">National park</div></div></article>
+    </div>
+  </div></section>
+  <section id="traditions"><div class="container">
+    <div class="section-header"><h2>Traditions &amp; festivals</h2><p>Pick a theme to see how people celebrate, eat and create.</p></div>
+    <div class="feature-box">
+      <div class="tabs">
+        <button class="tab-btn active" data-t="fest">Festivals</button>
+        <button class="tab-btn" data-t="food">Food</button>
+        <button class="tab-btn" data-t="craft">Crafts</button>
+      </div>
+      <div class="tab-panel active" id="fest">
+        <div class="info-tile"><h3>Gion Matsuri, Japan</h3><p>Kyoto celebrates through July with towering festival floats.</p></div>
+        <div class="info-tile"><h3>Inti Raymi, Peru</h3><p>Cusco honours the Inca sun god each June.</p></div>
+        <div class="info-tile"><h3>Homowo, Ghana</h3><p>The Ga people mark the harvest and remember past famine.</p></div>
+      </div>
+      <div class="tab-panel" id="food">
+        <div class="info-tile"><h3>Mint tea, Morocco</h3><p>Poured from a height and shared as a sign of welcome.</p></div>
+        <div class="info-tile"><h3>Washoku, Japan</h3><p>Seasonal cooking that respects natural ingredients.</p></div>
+        <div class="info-tile"><h3>Þorrablót, Iceland</h3><p>A midwinter feast of traditional preserved foods.</p></div>
+      </div>
+      <div class="tab-panel" id="craft">
+        <div class="info-tile"><h3>Kente, Ghana</h3><p>Handwoven strips joined into richly patterned cloth.</p></div>
+        <div class="info-tile"><h3>Zellige, Morocco</h3><p>Hand-cut glazed tiles fitted into geometric mosaics.</p></div>
+        <div class="info-tile"><h3>Murano glass, Italy</h3><p>Glassmaking practised for centuries in the Venetian lagoon.</p></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="container">© 2026 WorldTapestry</div></footer>
+<script>
+  function pick(btns, b) { btns.forEach(x => x.classList.toggle('active', x === b)); }
+  const fb = document.querySelectorAll('.filter-btn');
+  fb.forEach(b => b.onclick = () => {
+    pick(fb, b);
+    document.querySelectorAll('.card').forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.r !== b.dataset.f);
+  });
+  const tb = document.querySelectorAll('.tab-btn');
+  tb.forEach(b => b.onclick = () => {
+    pick(tb, b);
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.t));
+  });
+</script>
+</body>
+</html>
